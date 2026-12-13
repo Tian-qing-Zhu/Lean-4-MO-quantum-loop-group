@@ -1,0 +1,1771 @@
+{
+  "paper_title": "Maulik-Okounkov quantum loop groups and the Drinfeld double of preprojective K-theoretic Hall algebras (Tianqing Zhu)",
+  "paper_source": "manuscript/MO-paper-revised-2.tex",
+  "standing_assumptions_by_section": {
+    "1": [
+      "Q = (I, E) is a finite quiver permitting multiple parallel edges and self-loops",
+      "Every integral Hall algebra object denotes the N^I-graded Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module modulo its K_T(pt)-torsion submodule; F = Q(q^{1/2}, t_e)_{e in E}; M^{nor} inverts (1 - q^{k/2}) for k in Z \\ {0}"
+    ],
+    "3": [
+      "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+      "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+    ],
+    "4": [
+      "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+      "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+    ],
+    "5": [
+      "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+      "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+    ],
+    "6": [
+      "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+    ],
+    "7": [
+      "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "ext:zz26_kunneth_slope",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [ZZ26]",
+      "citation": "Yehao Zhou and Tianqing Zhu (2026), The Kunneth formula for preprojective stacks and integral slope factorization for the twisted Hall product, arXiv:2612.13185.",
+      "paper_statement": "Integral Kunneth isomorphism TS : K_T(Y_{n_1}) (x)_{K_T(pt)} K_T(Y_{n_2}) -> K_T(Y_{n_1} x Y_{n_2}) for preprojective and strictly nilpotent stacks, and ordered integral slope factorisation along catty-corner curves.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.ZZ26KunnethAndSlopeLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "ext:vv22_koszul_thomason",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [I13, VV22, Qui73]",
+      "citation": "M. U. Isik (2013) IMRN; M. Varagnolo and E. Vasserot (2022) Selecta Math. 28:7, Lemma 2.4.1; D. Quillen (1973).",
+      "paper_statement": "Derived Koszul equivalence Theta : MF_T^{gr}(X_n^{Q_tilde}, f_W) ~= D^b Coh_T(Y_n) (and framed/nilpotent-support versions), equivariant Thomason localisation along positive-weight contracting torus actions, and equivariant Quillen G_0 devissage + open restriction surjectivity.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.VV22KoszulThomasonLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "ext:nak01_quiver_freeness",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [Nak98, Nak01, MN18]",
+      "citation": "H. Nakajima (1998) Duke Math. J. 91; H. Nakajima (2001) JAMS 14, Theorem 7.3.5; K. McGerty and T. Nevins (2018) Invent. Math. 212.",
+      "paper_statement": "Freeness of equal finite rank of K_{T' x G_w}(M_Q(v, w)) and K_{T' x G_w}(L_Q(v, w)) over K_{T' x G_w}(pt), nondegenerate intersection pairing p_*(F (x)^L i_* G), and Kirwan surjectivity of tautological bundles.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.Nak01QuiverVarietyLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "ext:negut_shuffle_double",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Literature [N21, N22, N23, N26]",
+      "citation": "A. Negut (2023) Crelles J. 795; A. Negut (2023) JIMJ 22.4, Thm 1.1, Prop 3.18, Cor 3.20-3.21; A. Negut (2023) arXiv:2303.12041, Prop 2.10, 2.17, 2.18; A. Negut (2026) arXiv:2602.01130, Prop 3.3.",
+      "paper_statement": "Normalised wheel-shuffle isomorphism Y : A_Q^+ ~= S_Q^+, minimal generation of A_Q^{ext}, localised cyclic surjectivity and faithful action on prod_w End(K(w)), reduced nondegeneracy of the Drinfeld pairing on B_m^+ x B_m^-, localised slope factorisation of A_Q^{ext} and its universal R-matrix, interval shuffle slope bounds, and quasi-orthogonality of ordered dual slope bases.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.NegutShuffleAndDoubleKHALiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "ext:pt25_pa21_hls20_windows",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Literature [Pa21, Pa23-2, PT25, HLS20, COZZ25]",
+      "citation": "T. Padurariu (2021) arXiv:2106.05176 Thm 1.1; T. Padurariu (2023) IMRN; T. Padurariu and Y. Toda (2025) Compositio Math. 161.8, Prop 2.9, 2.31, Thm 3.1, 4.1; D. Halpern-Leistner and S. Sam (2020) JAMS 33; Y. Cao, A. Okounkov, Y. Zhou, Z. Zhou (2025).",
+      "paper_statement": "Subset-cocharacter facet description and Weyl convexity of magic window polytopes, Hall coproduct coassociativity, Crawley-Boevey framed window semiorthogonal decomposition, and critical nonabelian stable envelope window equivalence inverse to GIT restriction.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.PT25PadurariuHLSWindowLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "ext:okounkov_smirnov_stab",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Literature [O15, AO21, O21, OS22, Z24-2]",
+      "citation": "A. Okounkov (2017) IAS/Park City, Ex 10.2.14; M. Aganagic and A. Okounkov (2021) JAMS 34; A. Okounkov (2021) LMP 111; A. Okounkov and A. Smirnov (2022) Invent. Math. 229, Prop 1, 3, 4; T. Zhu (2024) arXiv:2408.15560; A. Negut (2023) Lem 3.11.",
+      "paper_statement": "Existence, uniqueness, and triangle lemma for K-theoretic stable envelopes Stab_{C, m}, closed-flow correspondence characterization of Attr_C^f, local constancy outside affine root walls w_{alpha, n}, Yang-Baxter equation and spectral monomiality of wall R-matrices, dual convolution inverse of Stab_{C, m}, and asymptotic block-diagonality relative to Stab_infty.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.ExternalHypotheses.OkounkovSmirnovStableEnvelopeLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:3_5",
+      "kind": "definition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Definition 3.5 (framed-cubic-potential:defn, L1161-L1170)",
+      "paper_statement": "The canonical framed cubic potential W^f = sum_{e in E} (omega_{t(e)} e e^* - omega_{s(e)} e^* e) + sum_{i in I} b_i omega_i a_i over the framed tripled quiver Q_tilde^f and its trace function f_{W^f} = Tr(W^f)(X, Y, A, B, omega).",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Defs.Defn35FramedCubicPotential",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_1",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.1 (L1580-L1585)",
+      "paper_statement": "The magic window subcategory M(v; delta) of slope delta in M(v)_R^{W_v} ~= R^I generated by equivariant bundles whose T_{G_v}-weights chi satisfy <lambda, chi> in [-(1/2) n_lambda(v) + <lambda, delta>, (1/2) n_lambda(v) + <lambda, delta>] for every cocharacter lambda in N(v).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn41MagicWindow",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_2",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.2 (Slope-filtration:Definition, L1605-L1611)",
+      "paper_statement": "For m in R^I, the slope <= m subspace A_{Q, <= m}^{+, Z} (resp. A_{Q, <= m}^{+, nilp, Z}) generated modulo K_T(pt)-torsion by matrix factorisations F whose underlying equivariant bundles satisfy deg_k(F) subset (-infty, m . k + <n - k, k>] for all 0 <= k <= n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn42SlopeFiltration",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:4_1"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_3",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.3 (Slope-subalgebra-definition-derived:label, L1615-L1621)",
+      "paper_statement": "For m in R^I, the integral slope subalgebra B_m^{+, Z} (resp. B_m^{+, nilp, Z}) generated modulo K_T(pt)-torsion by matrix factorisations F whose underlying equivariant bundles satisfy deg_k(F) subset [m . k - <k, n - k>, m . k + <n - k, k>] for all 0 <= k <= n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn43IntegralSlopeSubalgebra",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:4_2"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_5",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.5 (L1697-L1707)",
+      "paper_statement": "The shuffle algebra S_Q^+ subset V_Q of color-symmetric Laurent polynomials F(..., z_{i1}, ..., z_{in_i}, ...) satisfying the wheel conditions F|_{z_{ia} = q z_{jb}/t_e = q z_{ic}} = F|_{z_{ja} = t_e z_{ib} = q z_{jc}} = 0 for all edges e = ij and a != c (pairwise distinct a, b, c when i = j).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn45WheelShuffleAlgebra",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_10",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.10 (positive-slope-condition, L2084-L2094)",
+      "paper_statement": "Shuffle slope <= m condition: for F in V_Q, lim_{xi -> infty} F(..., xi z_{i1}, ..., xi z_{ik_i}, z_{i,k_i+1}, ...) / xi^{m . k + <n - k, k>} is finite for all 0 <= k <= n; for G in A_Q^-, lim_{xi -> 0} G(..., xi z_{i1}, ..., xi z_{ik_i}, ...) / xi^{-m . k - <k, n - k>} is finite for all 0 <= k <= n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn410ShuffleSlopeBound",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:4_5"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_16",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.16 (Definition-of-wall-subalgebra-in-root-subalgebra:Definition, L2394-L2396)",
+      "paper_statement": "Given a wall w dual to a primitive vector alpha in N^I \\ {0} (gcd(alpha_i) = 1), the root subalgebra B_{m, w} subset B_m generated by the Cartan part and primitive elements in oplus_{k >= 1} B_{m, +/- k alpha}^{+/-}, together with the generic slope subalgebra predicate requiring m . n in Z and n = k alpha for all active horizontal degrees n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn416RootSubalgebraAndGeneric",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:4_3"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_18",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.18 (L2436-L2438)",
+      "paper_statement": "A continuous curve mu : R -> R^I is catty-corner if each coordinate mu_i : R -> R is strictly increasing and mu_i(+/- infty) = +/- infty.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn418CattyCornerCurve",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:4_19",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.19 (L2442-L2448)",
+      "paper_statement": "For m', m in R^I with m'_i < m_i for all i in I, the bounded-slope interval Z[q^{+/-1/2}, t_e^{+/-1}]-submodule A_{Q, [m', m]}^{+, Z} (resp. A_{Q, [m', m]}^{+, nilp, Z}) defined by deg_k(F) subset [m' . k - <k, n - k>, m . k + <n - k, k>] for all 0 <= k <= n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Defs.Defn419SlopeIntervalSubmodule",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:4_3"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:5_2",
+      "kind": "definition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Definition 5.2 (L2729-L2731)",
+      "paper_statement": "The localised Maulik-Okounkov quantum loop group U_q^{MO}(g_hat_Q) as the Q(q^{1/2}, t_e)_{e in E}-subalgebra of prod_w End(K(w)) generated by the separate one-sided Laurent expansion matrix coefficients of R_C^m(a/a_0) around a_0 = 0 and a_0 = infty across auxiliary spaces V_0 and duals V_0^v.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Defs.Defn52MOQuantumLoopGroup",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:3_5"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:5_4",
+      "kind": "definition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Definition 5.4 (normalised-wall-subalgebra:definition, L2901-L2903)",
+      "paper_statement": "The normalised integral wall subalgebra U_q^{MO, Z, nor}(g_w) (and graded halves U_q^{MO, +/-, Z, nor}(g_w)_{+/- n}) obtained from U_q^{MO, Z}(g_w) by inverting (1 - q^{k/2}) for all k in Z \\ {0}.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Defs.Defn54NormalisedWallSubalgebra",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:5_2"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:5_5",
+      "kind": "definition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Definition 5.5 (normalised-MO-quantum-loop:definition, L2966-L2968)",
+      "paper_statement": "The integral Maulik-Okounkov quantum loop group U_q^{MO, Z}(g_hat_Q) subset prod_w End_{K_{T_w}(pt)}(K_{T_w}(M_Q(w))) generated by integral wall subalgebras U_q^{MO, +/-, Z}(g_w) across all walls w and U_q^{MO, 0, Z}(g_hat_Q) from R^infty at a = 0, infty, together with its normalised form U_q^{MO, Z, nor}(g_hat_Q).",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Defs.Defn55IntegralMOQuantumLoopGroup",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:5_2",
+        "defn:5_4"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "defn:5_18",
+      "kind": "definition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Definition 5.18 (L3724-L3726)",
+      "paper_statement": "The integral nilpotent Maulik-Okounkov quantum loop group U_q^{MO, nilp, Z}(g_hat_Q) subset prod_w End^{fin}_{K_{T_w}(pt)}(K_{T_w}(L_Q(w))) generated by one-sided Laurent matrix coefficients of R^{infty, L} at a = 0, infty and integral nilpotent wall subalgebras U_q^{MO, nilp, Z}(g_w) across all walls w.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Defs.Defn518IntegralNilpotentMOQuantumLoopGroup",
+      "spec_file": "Paper/Defs.lean",
+      "uses": [
+        "defn:5_4",
+        "defn:5_5"
+      ],
+      "status": "frozen"
+    },
+    {
+      "id": "thm:3_1",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Theorem 3.1 (Kunneth-isomorphism-for-KHA:label, L794-L796)",
+      "paper_statement": "The Kunneth map TS : K_T(Y_{n_1}) (x)_{K_T(pt)} K_T(Y_{n_2}) -> K_T(Y_{n_1} x Y_{n_2}) is an isomorphism of K_T(pt)-modules.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_1_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_1",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:3_2",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Theorem 3.2 (freeness-of-nilpotent-KHA-and-isomorphism-after-localisation:theorem, L905-L907)",
+      "paper_statement": "After localising to F := Q(q^{1/2}, t_e)_{e in E}, the pushforward morphism i_* induces an isomorphism between (A_Q^{+, nilp, Z})_{loc} and (A_Q^{+, Z})_{loc}.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_2_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_2",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "ext:vv22_koszul_thomason"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:3_3",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Proposition 3.3 (minimal-set-generators-KHA:proposition, L1004-L1006)",
+      "paper_statement": "The extended localised double KHA A_Q^{ext} is generated by {e_{i, 0}, f_{i, 0}, q^{+/- v_i / 2}, a_{i, +/- 1}}_{i in I} and {q^{+/- w_i / 2}, b_{i, +/- d}}_{i in I, d >= 1}.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Prop_3_3_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.prop_3_3",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:3_4",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Theorem 3.4 (perfect-pairing:label, L1120-L1126)",
+      "paper_statement": "For any subtorus T' subset T containing a cocharacter acting with strictly positive weights on all arrows of Q_bar (in particular T' = T), K_{T' x G_w}(M_Q(v, w)) and K_{T' x G_w}(L_Q(v, w)) are free K_{T' x G_w}(pt)-modules of equal finite rank equipped with a perfect pairing p_*(F (x)^L i_* G).",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_4_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_4",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "ext:nak01_quiver_freeness"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:3_6",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Theorem 3.6 (surjectivity-noetherian-lemma-localised:theorem, L1408-L1414)",
+      "paper_statement": "The positive shuffle/geometric action gives a surjective map A_{Q, v}^+ (x) F_w ->> K_{T_w}(M_Q(v, w))_{loc}, and under the perfect pairing of Theorem 3.4 every covector in Hom_{F_w}(K_{T_w}(M_Q(v, w))_{loc}, F_w) is generated by A_{Q, -v}^-.",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_6_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_6",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "thm:3_4",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:3_7",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Theorem 3.7 (injectivity-of-localised-double-KHA:theorem, L1416-L1421)",
+      "paper_statement": "There is an injective map of K_T(pt)_{loc} = Q(q^{1/2}, t_e)_{e in E}-algebras A_Q^{ext} -> prod_w End(K(w)).",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_7_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_7",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:3_8",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Proposition 3.8 (Integral-nilpotent-noetherian-lemam:label, L1465-L1470)",
+      "paper_statement": "There is a surjective map of K_{T_w}(pt)-modules A_{Q, v}^{+, nilp, Z} (x) K_{T_w}(pt) ->> K_{T_w}(L_Q(v, w)).",
+      "standing_assumptions": [
+        "Q = (I, E) finite quiver permitting multiple parallel edges and self-loops; base ring K_T(pt) = Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} and base field F = Q(q^{1/2}, t_e)_{e in E}",
+        "Integral Hall algebras and tensor products over K_T(pt) are taken modulo K_T(pt)-torsion; GIT stability parameter fixed to theta = (1, ..., 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Prop_3_8_Spec",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "lean_proof": "Paper.Proofs.Sec3.prop_3_8",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kha_and_quiver",
+      "uses": [
+        "defn:3_5",
+        "ext:vv22_koszul_thomason"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:4_4",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.4 (quasi-BPS=slope:prop, L1626-L1632)",
+      "paper_statement": "The integral slope subalgebra piece B_{m, v}^{+, Z} (resp. B_{m, v}^{+, nilp, Z}) coincides with the Grothendieck image of the quasi-BPS subcategory S(v; m + delta(v)) (resp. S_Lambda(v; m + delta(v))) with delta(v)_i = sum_j ((#_{ji} - #_{ij})/2) v_j, and forms a subalgebra of A_Q^{+, Z} (resp. A_Q^{+, nilp, Z}).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_4_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_4",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_1",
+        "defn:4_3",
+        "ext:pt25_pa21_hls20_windows",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:4_6",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Theorem 4.6 (wheel-shuffle-theorem:theorem, L1711-L1716)",
+      "paper_statement": "After loop-Euler rescaling over F, there is an isomorphism of F-algebras Y : A_Q^+ -> S_Q^+ sending e_{i, d} |-> z_{i1}^d.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_6_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_6",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_5",
+        "thm:3_2",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:4_8",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.8 (L1871-L1881)",
+      "paper_statement": "For a wheel-shuffle element F and labeled Laurent monomial nu, the tail-symmetrised colored-partition residue contour integrals X_m on T_m = {m, ..., N} satisfy X_{N+1} = X_N = ... = X_1 for generic parameters q, t_e.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_8_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_8",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_5"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:4_7",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.7 (closed-formula-for-Hopf-pairing:prop, L1851-L1857)",
+      "paper_statement": "For F in S_{Q, n}^+ and G in S_{Q, -n}^-, the rescaled Drinfeld pairing (F, G)_{res} = (prod_i gamma_i^{-n_i}) <F, G> equals sum_lambda (1 / prod_{i, d} m_{i, d}!) int_{|w_A|=1} Res_lambda^-[F(z) G(z) / Z(z)] prod_A dw_A / (2 pi i w_A) over all colored partition profiles lambda of n.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_7_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_7",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_5",
+        "thm:4_6",
+        "lem:4_8"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:4_9",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.9 (nonzero-pairing-result:lem, L1989-L1994)",
+      "paper_statement": "For every nonzero homogeneous element F in S_Q^+, the Drinfeld pairing with its sigma-semilinear image J(F) satisfies <F, J(F)> != 0 in F.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_9_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_9",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_5",
+        "prop:4_7"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:4_12",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.12 (Drinfeld-pairing-to-slope-subalgebra:prop, L2204-L2206)",
+      "paper_statement": "The restriction of the Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F to B_m^{>=, <=} is a bialgebra pairing with respect to Delta_m whose restriction to the reduced halves B_m^+ x B_m^- -> F is nondegenerate in every horizontal degree.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_12_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_12",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_10",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:4_13",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Theorem 4.13 (Main-theorem-on-slope-factorisation:Theorem, L2221-L2235)",
+      "paper_statement": "Fixing m in R^I and theta in (R^+)^I, ordered multiplication induces isomorphisms otimes_{r in R}^-> B_{m + r theta}^{+/-} -> A_Q^{+/-} and (otimes_{r in R}^-> B_{m + r theta}^+) (x) A_Q^{0, ext} (x) (otimes_{r in R}^-> B_{m + r theta}^-) -> A_Q^{ext}, preserving the Drinfeld pairing and factorising R = (prod_{r in R}^-> R_{m + r theta}^{+, '}) R_infty^{+, '}.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_13_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_13",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_10",
+        "prop:4_12",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:4_11",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.11 (L2097-L2099)",
+      "paper_statement": "The image of A_{Q, <= m}^+ in the shuffle algebra V_Q consists precisely of the elements in S_Q^+ ~= A_Q^+ satisfying the shuffle slope <= m bound of Definition 4.10.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_11_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_11",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_2",
+        "defn:4_10",
+        "prop:4_4",
+        "thm:4_6",
+        "thm:4_13",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:4_15",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.15 (L2365-L2367)",
+      "paper_statement": "The restriction of the Drinfeld pairing to the decomposable subspaces D_{m, n}^+ (x) D_{m, -n}^- -> F is a perfect pairing for every n in N^I.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_15_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_15",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_10",
+        "lem:4_9",
+        "prop:4_12"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:4_14",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "4",
+      "paper_ref": "Theorem 4.14 (primitivity:Theorem, L2319-L2321)",
+      "paper_statement": "Every slope subalgebra B_m is generated by its primitive elements with respect to the slope coproduct Delta_m together with the Cartan zero modes h_n^{+/-1}.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_14_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_14",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "prop:4_12",
+        "lem:4_15"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:4_17",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.17 (generic-path-slope-factorization:label, L2411-L2417)",
+      "paper_statement": "For theta in (R^+)^I and m in R^I with {1, m_1, ..., m_{|I|}} linearly independent over Q(theta_1, ..., theta_{|I|}), every slope subalgebra B_{m + t theta}^{+, Z} in the integral slope factorisation otimes_{t in R}^-> B_{m + t theta}^{+, Z} ~= A_Q^{+, Z} is generic.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_17_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_17",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_16",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:4_20",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Theorem 4.20 (general-integral-slope-factorisation:thm, L2452-L2462)",
+      "paper_statement": "For any catty-corner curve mu : R -> R^I with mu(t_1) = m' and mu(t_2) = m (t_1 < t_2), ordered multiplication (under the torsion-free tensor product convention) induces Z[q^{+/-1/2}, t_e^{+/-1}]-module isomorphisms on bounded intervals [t_1, t_2] onto A_{Q, [m', m]}^{+, (nilp), Z} and globally over R onto A_Q^{+, (nilp), Z}.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; integral slope submodules and subalgebras are quotiented by K_T(pt)-torsion",
+        "Normalized wheel-shuffle isomorphism Y : A_Q^+ -> S_Q^+ over F = Q(q^{1/2}, t_e)_{e in E}; Drinfeld pairing <-, -> : A_Q^{>=} (x) A_Q^{<=} -> F"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_20_Spec",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_20",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_shuffle_and_slope",
+      "uses": [
+        "defn:4_18",
+        "defn:4_19",
+        "ext:zz26_kunneth_slope",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_1",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Lemma 5.1 (flow-condition:lemma, L2544-L2546)",
+      "paper_statement": "Given n in N^I, there is a closed attracting flow from (V_tilde', V_tilde'') in M_Q(v' - n, w') x M_Q(v'' + n, w'') to (V', V'') in M_Q(v', w') x M_Q(v'', w'') iff (V_tilde', V') and (V'', V_tilde'') lie in the Hecke correspondences with isomorphic kernel representations in Y_n.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_1_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_1",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_3",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.3 (wall-set:proposition, L2801-L2807)",
+      "paper_statement": "On a given quiver variety X = M_Q(v, w), the K-theoretic stable envelope Stab_{C, m} is locally constant on the complement of the finitely many affine hyperplanes w_{alpha, n} = {m in R^I | (m, alpha) + n = 0} for 0 != alpha <= v and n in Z.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_3_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_3",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_2",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_6",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.6 (wall-subalgebra-decomposition:label, L3075-L3081)",
+      "paper_statement": "The wall subalgebra U_q^{MO, Z}(g_w) admits a triangular decomposition after localisation: mu : U_q^{MO, +}(g_w) (x) U_q^{MO, 0}(g_w) (x) U_q^{MO, -}(g_w) ~= U_q^{MO}(g_w) via multiplication.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_6_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_6",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_2",
+        "defn:5_5",
+        "prop:5_3"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_7",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Lemma 5.7 (first-evaluation-injective-lemma:lemma, L3139-L3141)",
+      "paper_statement": "The N^I-graded pieces of the positive and negative halves of the integral wall subalgebra U_q^{MO, +/-, Z}(g_w)_{+/- v} are finitely generated Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-modules.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_7_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_7",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_5",
+        "thm:3_4",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_8",
+      "kind": "lemma",
+      "tier": "main",
+      "section": "5",
+      "paper_ref": "Lemma 5.8 (second-evaluation-injective-lemma:lemma, L3180-L3186)",
+      "paper_statement": "For each fixed horizontal degree v in N^I, there exists a framing dimension vector w_*(v) in N^I such that for every w >= w_*(v) the vacuum evaluation map U_q^{MO, +, Z}(g_w)_v (x)_{K_T(pt)} K_{T_w}(pt) -> K_{T_w}(M_Q(v, w)), E |-> E v_{empty, w}, is an injective map of K_{T_w}(pt)-modules.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_8_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_8",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "lem:5_7",
+        "prop:5_6"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "cor:5_9",
+      "kind": "corollary",
+      "tier": "glue",
+      "section": "5",
+      "paper_ref": "Corollary 5.9 (torsion-freeness-of-wall-subalgebra:label, L3274-L3276)",
+      "paper_statement": "The positive integral wall subalgebra U_q^{MO, +, Z}(g_w) is an N^I-graded torsion-free Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Cor_5_9_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.cor_5_9",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:3_4",
+        "lem:5_8"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:5_10",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Theorem 5.10 (Commutativity-of-infty-coproduct-with-infty-stable-envelopes, L3286-L3294)",
+      "paper_statement": "For every F in A_Q^{ext}, the infinite-slope stable envelope Stab_infty := Stab_{sigma, infty} intertwines the Drinfeld coproduct: F o Stab_infty = Stab_infty o Delta(F) : K(w_1) (x) K(w_2) -> K(w_1 + w_2).",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Thm_5_10_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.thm_5_10",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "prop:3_3",
+        "defn:5_2"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "cor:5_11",
+      "kind": "corollary",
+      "tier": "glue",
+      "section": "5",
+      "paper_ref": "Corollary 5.11 (rationality-of-drinfeld-coproduct:corollary, L3344-L3346)",
+      "paper_statement": "On every dimension sector K(v_1, w_1) (x) K(v_2, w_2), the action of Delta(F) (F in A_Q^{ext}) is given by the expansion of the rational operator Stab_infty^{-1} o F o Stab_infty in tautological classes.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Cor_5_11_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.cor_5_11",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:5_10"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:5_12",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Theorem 5.12 (Integral-KHA-coproduct:label, L3352-L3366)",
+      "paper_statement": "For every F in A_Q^{+, Z}, F o Stab_infty = Stab_infty o Delta_infty(F); moreover Delta_infty(A_Q^{>=, Z}) subset A_Q^{>=, Z} (x)_hat A_Q^{>=, Z} via Theorem 3.1, and every leading constant-mode Cartan term (involving only h_{j, +0}^{+/-1}) has integral coefficients in Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Thm_5_12_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.thm_5_12",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:3_1",
+        "thm:5_10"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:5_13",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Theorem 5.13 (Integral-nilpotent-KHA-coproduct:label, L3537-L3551)",
+      "paper_statement": "For every G in A_Q^{-, Z} = (A_Q^{+, nilp, Z})^{op}, G o Stab_infty = Stab_infty o Delta_infty(G); moreover Delta_infty(A_Q^{<=, Z}) subset A_Q^{<=, Z} (x)_hat A_Q^{<=, Z}, and every leading constant-mode Cartan term (involving only h_{j, -0}^{+/-1}) has integral coefficients in Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Thm_5_13_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.thm_5_13",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:5_10",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_14",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.14 (Description-of-full-attracting-set:label, L3588-L3617)",
+      "paper_statement": "For sigma : C^* -> A with w = w_1 + a w_2, Attr_sigma^f subset X^A x X parametrises triples (V', V'', V) equipped with quiver-compatible maps V' -f-> V -g-> V'' satisfying g o f = 0, split framing exact compatibility, and subquotient filtrations on Im(f) and V / Im(f) with isomorphic consecutive kernels.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_14_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_14",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "lem:5_1",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_15",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.15 (Integrality-for-slope-coproduct:Proposition, L3619-L3621)",
+      "paper_statement": "For any F in A_Q^{+/-, Z} of horizontal degree +/- n, on every sector X = M_Q(v, w) and Y = M_Q(v +/- n, w) the operator Stab_m^{-1} F Stab_m : K_{T_w}(X^A) -> K_{T_w}(Y^A) is induced by an integral correspondence class in K_{T_w}(Y^A x X^A), so its matrix entries are Laurent polynomials in a.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_15_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_15",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:3_4",
+        "prop:5_14",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_16",
+      "kind": "lemma",
+      "tier": "glue",
+      "section": "5",
+      "paper_ref": "Lemma 5.16 (transpose-of-stable-envelopes:label, L3675-L3677)",
+      "paper_statement": "The nilpotent stable envelope Stab_{C, m}^{L, v} : K_{T_w}(L_Q(v, w)) -> K_{T_w}(L_Q(v, w)^A) is the transpose of Stab_{C, m} under the perfect pairing of Theorem 3.4.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_16_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_16",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "thm:3_4",
+        "defn:5_2"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_17",
+      "kind": "lemma",
+      "tier": "glue",
+      "section": "5",
+      "paper_ref": "Lemma 5.17 (L3711-L3713)",
+      "paper_statement": "The nilpotent geometric R-matrix R_{C_1, C_2}^{m, L} := Stab_{C_1, m}^{L, v} o (Stab_{C_2, m}^{L, v})^{-1} is the transpose of (R_{C_1, C_2}^m)^{-1} under the perfect pairing.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_17_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_17",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "lem:5_16"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:5_19",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Lemma 5.19 (Isomorphism-of-MO-and-nilpotent-MO-after-localisation:lemma, L3741-L3743)",
+      "paper_statement": "Sectorwise transposition induces an anti-isomorphism (and, composed with the antipode S_m^{MO}, an isomorphism) of Q(q^{1/2}, t_e)_{e in E}-algebras between U_q^{MO, nilp}(g_hat_Q) and U_q^{MO}(g_hat_Q).",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Lem_5_19_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.lem_5_19",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_18",
+        "thm:3_4",
+        "lem:5_17"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:5_20",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Theorem 5.20 (transpose-map-anti-isomorphism:label, L3763-L3765)",
+      "paper_statement": "The sector-finite transpose map (-)^T induces an anti-isomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras (-)^T : U_q^{MO, Z}(g_hat_Q) ~= U_q^{MO, nilp, Z}(g_hat_Q).",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Thm_5_20_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.thm_5_20",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_5",
+        "defn:5_18",
+        "thm:3_4",
+        "lem:5_16"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_21",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.21 (transpose-map-anti-isomorphism-for-wall-subalgebra:label, L3779-L3781)",
+      "paper_statement": "The sector-finite transpose map (-)^T restricts on each wall w to an anti-isomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras (-)^T : U_q^{MO, Z}(g_w) ~= U_q^{MO, nilp, Z}(g_w) (and on normalised forms).",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_21_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_21",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_4",
+        "defn:5_18",
+        "thm:3_4",
+        "lem:5_16"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_22",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.22 (transpose-Hopf-algebra:proposition, L3802-L3804)",
+      "paper_statement": "For each slope point m in R^I, the transpose map (-)^T : (U_q^{MO}(g_hat_Q))^{op} ~= U_q^{MO, nilp}(g_hat_Q) is an isomorphism of Hopf algebras intertwining Delta_m^{MO} with Delta_m^{MO, L} and (S_m^{MO})^{-1} with S_m^{MO, L}.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_22_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_22",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "lem:5_16",
+        "thm:5_20"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:5_23",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Proposition 5.23 (wall-factorization:label, L3812-L3818)",
+      "paper_statement": "For a generic base slope m in R^I along theta = (1, ..., 1), the ordered wall multiplication map mu : otimes_{t in R}^-> U_q^{MO, +/-, Z}(g_{m + t theta}) -> U_q^{MO, +/-, Z}(g_hat_Q) is injective over Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E} (under the torsion-free tensor product convention) and after localising to Q(q^{1/2}, t_e)_{e in E}.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Prop_5_23_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.prop_5_23",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_5",
+        "prop:5_3",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:5_24",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "5",
+      "paper_ref": "Theorem 5.24 (triangular-decomposition:thm, L3865-L3871)",
+      "paper_statement": "After localising to F = Q(q^{1/2}, t_e)_{e in E}, the three-factor multiplication map mu : U_q^{MO, +}(g_hat_Q) (x)_F U_q^{MO, 0}(g_hat_Q) (x)_F U_q^{MO, -}(g_hat_Q) -> U_q^{MO}(g_hat_Q) is injective.",
+      "standing_assumptions": [
+        "Nakajima quiver varieties M_Q(v, w) and nilpotent subvarieties L_Q(v, w) at stability theta = (1, ..., 1) with fixed polarisation T^{1/2} M_Q(v, w)",
+        "Framing subtorus A subset ker(q) subset T_w; wall stable envelopes evaluated at perturbed slope m - epsilon * theta (0 < epsilon << 1)"
+      ],
+      "lean_spec": "Paper.Statements.Sec5.Thm_5_24_Spec",
+      "spec_file": "Paper/Statements/Sec5.lean",
+      "lean_proof": "Paper.Proofs.Sec5.thm_5_24",
+      "proof_file": "Paper/Proofs/Sec5.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec5_stable_envelopes_and_mo",
+      "uses": [
+        "defn:5_2",
+        "defn:5_5"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:6_1",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "6",
+      "paper_ref": "Lemma 6.1 (positive-half-infinite-degree-bounding:lemma, L4131-L4141)",
+      "paper_statement": "For F in B_{m, n}^+, the rational matrix coefficients of Delta_infty(F) on F_alpha x F_beta (with shift n - k on the second factor under w = w_1 + a w_2) satisfy max deg_A Delta_infty(F)|_{F_alpha x F_beta} <= m . (n - k) and min deg_A Delta_infty(F)|_{F_alpha x F_beta} >= m . (n - k).",
+      "standing_assumptions": [
+        "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+      ],
+      "lean_spec": "Paper.Statements.Sec6.Lem_6_1_Spec",
+      "spec_file": "Paper/Statements/Sec6.lean",
+      "lean_proof": "Paper.Proofs.Sec6.lem_6_1",
+      "proof_file": "Paper/Proofs/Sec6.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec6_degree_bounds_and_hopf",
+      "uses": [
+        "defn:4_10",
+        "cor:5_11"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:6_2",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "6",
+      "paper_ref": "Lemma 6.2 (L4194-L4202)",
+      "paper_statement": "For G in B_{m, -n}^-, the rational matrix coefficients of Delta_infty(G) on F_beta x F_alpha (with shift k on the first factor under w = a w_1 + w_2) satisfy max deg_A Delta_infty(G)|_{F_beta x F_alpha} <= -m . k and min deg_A Delta_infty(G)|_{F_beta x F_alpha} >= -m . k.",
+      "standing_assumptions": [
+        "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+      ],
+      "lean_spec": "Paper.Statements.Sec6.Lem_6_2_Spec",
+      "spec_file": "Paper/Statements/Sec6.lean",
+      "lean_proof": "Paper.Proofs.Sec6.lem_6_2",
+      "proof_file": "Paper/Proofs/Sec6.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec6_degree_bounds_and_hopf",
+      "uses": [
+        "defn:4_10",
+        "cor:5_11",
+        "lem:6_1"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:6_4",
+      "kind": "lemma",
+      "tier": "glue",
+      "section": "6",
+      "paper_ref": "Lemma 6.4 (block-diagonal-lemma:lemma, L4391-L4397)",
+      "paper_statement": "Given a generic slope m' in R^I on a finite dimension sector, lim_{a -> infty} a^{-<m', ->} (i^* Stab_infty)^{-1} i^* Stab_{m'} = Id is the block-diagonal identity operator.",
+      "standing_assumptions": [
+        "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+      ],
+      "lean_spec": "Paper.Statements.Sec6.Lem_6_4_Spec",
+      "spec_file": "Paper/Statements/Sec6.lean",
+      "lean_proof": "Paper.Proofs.Sec6.lem_6_4",
+      "proof_file": "Paper/Proofs/Sec6.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec6_degree_bounds_and_hopf",
+      "uses": [
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:6_3",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "6",
+      "paper_ref": "Theorem 6.3 (Hopf-embedding, L4308-L4313)",
+      "paper_statement": "For a slope m in R^I lying generically on a single wall w, there is a Hopf Q(q^{1/2}, t_e)_{e in E}-algebra embedding (B_m, Delta_m, S_m, epsilon, eta) -> (U_q^{MO}(g_w), Delta_m^{MO}, S_m^{MO}, epsilon, eta).",
+      "standing_assumptions": [
+        "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+      ],
+      "lean_spec": "Paper.Statements.Sec6.Thm_6_3_Spec",
+      "spec_file": "Paper/Statements/Sec6.lean",
+      "lean_proof": "Paper.Proofs.Sec6.thm_6_3",
+      "proof_file": "Paper/Proofs/Sec6.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec6_degree_bounds_and_hopf",
+      "uses": [
+        "thm:3_7",
+        "thm:4_14",
+        "lem:4_17",
+        "thm:5_10",
+        "prop:5_15",
+        "lem:6_1",
+        "lem:6_2",
+        "lem:6_4"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:6_5",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "6",
+      "paper_ref": "Proposition 6.5 (injeticivty-from-KHA-to-MO:label, L4631-L4636)",
+      "paper_statement": "There is an injective homomorphism of Q(q^{1/2}, t_e)_{e in E}-algebras A_Q^{ext} -> U_q^{MO}(g_hat_Q).",
+      "standing_assumptions": [
+        "Framing torus action w = w_1 + a w_2 for positive half (w = a' w_1 + w_2 for negative half); wall slopes m in R^I lie generically on a single wall w"
+      ],
+      "lean_spec": "Paper.Statements.Sec6.Prop_6_5_Spec",
+      "spec_file": "Paper/Statements/Sec6.lean",
+      "lean_proof": "Paper.Proofs.Sec6.prop_6_5",
+      "proof_file": "Paper/Proofs/Sec6.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec6_degree_bounds_and_hopf",
+      "uses": [
+        "thm:3_7",
+        "thm:4_13",
+        "lem:4_17",
+        "prop:5_23",
+        "thm:5_24",
+        "thm:6_3"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:7_3",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Lemma 7.3 (intermediate-lemma:label, L4720-L4725)",
+      "paper_statement": "Both U_q^{MO, +/-, Z}(g_hat_Q)_{[m, m')} and A_{Q, [m, m')}^{+/-, Z} are Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras, and there is a Q(q^{1/2}, t_e)_{e in E}-algebra embedding A_{Q, [m, m')}^{+/-} -> U_q^{MO, +/-}(g_hat_Q)_{[m, m')}.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Lem_7_3_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.lem_7_3",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "defn:4_19",
+        "defn:5_5",
+        "thm:6_3"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_4",
+      "kind": "theorem",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Theorem 7.4 (categorical-slope-factorisation:Theorem, L4763-L4772)",
+      "paper_statement": "For theta = (1, ..., 1) and w = n theta (n in N), pullback p^* induces N^I-graded K_T(pt)-module and K_{T_w}(pt)-module isomorphisms between A_{Q, [m + eta theta, m + (n + eta) theta)}^{+, Z} ~= otimes_{mu in [eta, n + eta)}^-> B_{m + mu theta}^{+, Z} and oplus_{v in N^I} K_T(X_{(0, v, w)}^{Q_tilde^f, theta}, f_W) (resp. K_{T_w}).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_4_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_4",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "defn:3_5",
+        "defn:4_3",
+        "ext:zz26_kunneth_slope",
+        "ext:pt25_pa21_hls20_windows"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_5",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Proposition 7.5 (Integral-Hopf-embedding, L4785-L4790)",
+      "paper_statement": "There is an injective homomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras B_m^{+, Z} -> U_q^{MO, +, Z, nor}(g_w) (inducing B_m^{+, Z, nor} -> U_q^{MO, +, Z, nor}(g_w)).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_5_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_5",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "defn:4_3",
+        "defn:5_4",
+        "thm:5_12",
+        "prop:5_15",
+        "thm:6_3"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:7_6",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Lemma 7.6 (second-slope-evaluation:lem, L4835-L4841)",
+      "paper_statement": "For each horizontal degree v in N^I and w >= w_*(v) as in Lemma 5.8, the vacuum evaluation map ev_w : B_{m, v}^{+, Z} (x)_{K_T(pt)} K_{T_w}(pt) -> K_{T_w}(M_Q(v, w)), E |-> E v_{empty, w}, is an injective map of K_{T_w}(pt)-modules.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Lem_7_6_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.lem_7_6",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "lem:5_8",
+        "prop:7_5"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_2",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Theorem 7.2 (isomorphism-of-integral-positive-half:theorem, L4695-L4701)",
+      "paper_statement": "There exists an isomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras U_q^{MO, +, Z, nor}(g_hat_Q) ~= A_Q^{+, Z, nor} intertwining the actions over K_{T_w}(M_Q(w))^{nor}, induced by an unnormalised injective homomorphism U_q^{MO, +, Z}(g_hat_Q) -> A_Q^{+, Z}.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_2_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_2",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "thm:3_4",
+        "prop:4_4",
+        "lem:4_17",
+        "lem:5_8",
+        "thm:5_12",
+        "prop:5_15",
+        "prop:5_23",
+        "prop:7_5",
+        "lem:7_6",
+        "ext:pt25_pa21_hls20_windows",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_7",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Proposition 7.7 (injectivity-of-integral-negative-half:label, L5044-L5055)",
+      "paper_statement": "There is an injective homomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras (A_Q^{+, nilp, Z})^{op} -> U_q^{MO, -, Z, nor}(g_hat_Q) intertwining the action on K_{T_w}(M_Q(w))^{nor}, restricting via transpose to a bialgebra embedding (B_{m, w}^{>=, nilp, Z}, (Delta_m)^T) -> (U_q^{MO, nilp, >=, Z, nor}(g_w), Delta_m^{MO, L}).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_7_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_7",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "thm:5_13",
+        "thm:5_20",
+        "prop:5_21",
+        "prop:5_22",
+        "thm:6_3",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_8",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Theorem 7.8 (Isomorphism-main-theorem-on-negative-half:label, L5105-L5111)",
+      "paper_statement": "There is an isomorphism of Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-algebras (A_Q^{+, nilp, Z, nor})^{op} ~= U_q^{MO, -, Z, nor}(g_hat_Q) intertwining the action over oplus_{v in N^I} K_{T_w}(M_Q(v, w))^{nor}, together with an unnormalised injective homomorphism U_q^{MO, -, Z}(g_hat_Q) -> (A_Q^{+, nilp, Z})^{op}.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_8_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_8",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "thm:3_4",
+        "prop:4_12",
+        "lem:4_17",
+        "thm:5_20",
+        "prop:5_21",
+        "thm:6_3",
+        "thm:7_2",
+        "prop:7_7",
+        "ext:vv22_koszul_thomason",
+        "ext:zz26_kunneth_slope"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_1",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Theorem 7.1 (Main-theorem-on-integral-form:theorem, L4670-L4691)",
+      "paper_statement": "U_q^{MO, Z}(g_hat_Q) admits a localised triangular decomposition U_q^{MO}(g_hat_Q) ~= U_q^{MO, +}(g_hat_Q) (x) U_q^{MO, 0}(g_hat_Q) (x) U_q^{MO, -}(g_hat_Q) with injective Z[q^{+/-1/2}, t_e^{+/-1}]-algebra maps U_q^{MO, +, Z}(g_hat_Q) -> A_Q^{+, Z} and U_q^{MO, -, Z}(g_hat_Q) -> (A_Q^{+, nilp, Z})^{op}, localised Cartan isomorphism U_q^{MO, 0}(g_hat_Q) ~= A_Q^{0, ext}, and normalised integral isomorphisms A_Q^{+, Z, nor} ~= U_q^{MO, +, Z, nor}(g_hat_Q) and (A_Q^{+, nilp, Z, nor})^{op} ~= U_q^{MO, -, Z, nor}(g_hat_Q) intertwining actions on K_{T_w}(M_Q(w))^{nor}.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_1_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_1",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "defn:5_5",
+        "thm:5_24",
+        "prop:6_5",
+        "thm:7_2",
+        "thm:7_8"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_9",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Proposition 7.9 (isomorphism-of-localised-wall-subalgebra:proposition, L5542-L5548)",
+      "paper_statement": "For a slope m lying generically on a single wall w, there is a Q(q^{1/2}, t_e)_{e in E}-Hopf algebra isomorphism (B_m, Delta_m, S_m, epsilon, eta) ~= (U_q^{MO}(g_w), Delta_m^{MO}, S_m^{MO}, epsilon, eta) intertwining the actions over K(w).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_9_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_9",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "lem:4_17",
+        "prop:5_6",
+        "thm:6_3",
+        "thm:7_2",
+        "thm:7_8"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_10",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Proposition 7.10 (identification-of-wall-R-matrices:label, L5556-L5562)",
+      "paper_statement": "For a slope m lying generically on a single wall w, the evaluated universal R-matrices coincide: R_w^- q^{-Omega} = R_m^{+, '} q^{-Omega} = R_m^+ (with reduced part R_w^- = R_m^{+, '} in B_m^+ (x)_hat_F B_m^-).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_10_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_10",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "prop:4_12",
+        "thm:4_14",
+        "thm:6_3",
+        "prop:7_9",
+        "ext:okounkov_smirnov_stab"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_11",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Theorem 7.11 (isomorphism-of-slope-wall-quasi-triangular:label, L5605-L5611)",
+      "paper_statement": "For a slope m in R^I lying generically on a single wall w, there is a quasi-triangular Q(q^{1/2}, t_e)_{e in E}-Hopf algebra isomorphism (B_m, R_m^+, Delta_m, S_m, epsilon, eta) ~= (U_q^{MO}(g_w), R_w^- q^{-Omega}, Delta_m^{MO}, S_m^{MO}, epsilon, eta) intertwining the actions over K(w).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_11_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_11",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "prop:7_9",
+        "prop:7_10"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_12",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "7",
+      "paper_ref": "Proposition 7.12 (integrality-for-R-matrix:label, L5616-L5618)",
+      "paper_statement": "For arbitrary m in R^I, the evaluation (pi_{w_1} (x) pi_{w_2})(R_m^+) of the universal R-matrix of B_m on K(w_1) (x) K(w_2) preserves the integral K-theory lattice K_{T_{w_1}}(M_Q(w_1)) (x)_{K_T(pt)} K_{T_{w_2}}(M_Q(w_2)).",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_12_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_12",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "thm:4_20",
+        "thm:7_11",
+        "ext:negut_shuffle_double"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:7_13",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Theorem 7.13 (main-theorem-just-localised-algebra, L5686-L5692)",
+      "paper_statement": "For any generic slope m in R^I, there exists an isomorphism of Hopf Q(q^{1/2}, t_e)_{e in E}-algebras (U_q^{MO}(g_hat_Q), Delta_m^{MO}, S_m^{MO}, epsilon, eta) ~= (A_Q^{ext}, Delta_{(m)}, S_m, epsilon, eta) intertwining the actions over K(w), where Delta_{(m)} is the infinite-product conjugated coproduct.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Thm_7_13_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.thm_7_13",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "thm:3_7",
+        "thm:5_10",
+        "thm:7_1",
+        "prop:7_10",
+        "thm:7_11",
+        "prop:7_12"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:7_14",
+      "kind": "proposition",
+      "tier": "main",
+      "section": "7",
+      "paper_ref": "Proposition 7.14 (isomorphism-of-integral-wall-subalgebra:proposition, L5732-L5739)",
+      "paper_statement": "For a slope m lying generically on a single wall w, there is an isomorphism of quasi-triangular normalised integral Hopf algebras (B_m^{Z, nor}, R_m^+, Delta_m, S_m, epsilon, eta) ~= (U_q^{MO, Z, nor}(g_w), R_w^- q^{-Omega}, Delta_m^{MO}, S_m^{MO}, epsilon, eta) over Z[q^{+/-1/2}, t_e^{+/-1}, (1 - q^{k/2})^{-1}]_{e in E, k != 0} intertwining the actions on K_{T_w}(M_Q(w))^{nor}.",
+      "standing_assumptions": [
+        "Normalised integral form M^{nor} obtained by inverting (1 - q^{k/2}) for all k in Z \\ {0}; torsion-free tensor product convention over K_T(pt); single-wall slopes m in R^I lie generically on w"
+      ],
+      "lean_spec": "Paper.Statements.Sec7.Prop_7_14_Spec",
+      "spec_file": "Paper/Statements/Sec7.lean",
+      "lean_proof": "Paper.Proofs.Sec7.prop_7_14",
+      "proof_file": "Paper/Proofs/Sec7.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec7_integral_isomorphisms",
+      "uses": [
+        "prop:5_6",
+        "thm:5_12",
+        "thm:5_13",
+        "thm:7_1",
+        "thm:7_11",
+        "prop:7_12"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:1_1",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.1 (L440-L458)",
+      "paper_statement": "Summary Main Theorem 1: Localised triangular decomposition U_q^{MO}(g_hat_Q) ~= U_q^{MO, +} (x) U_q^{MO, 0} (x) U_q^{MO, -}, unnormalised integral embeddings into A_Q^{+, Z} and (A_Q^{+, nilp, Z})^{op}, Cartan isomorphism U_q^{MO, 0}(g_hat_Q) ~= A_Q^{0, ext}, and normalised integral isomorphisms A_Q^{+, Z, nor} ~= U_q^{MO, +, Z, nor}(g_hat_Q) and (A_Q^{+, nilp, Z, nor})^{op} ~= U_q^{MO, -, Z, nor}(g_hat_Q) intertwining actions on K_{T_w}(M_Q(w))^{nor} and K_{T_w}(L_Q(w))^{nor}.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting multiple parallel edges and self-loops",
+        "Every integral Hall algebra object denotes the N^I-graded Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module modulo its K_T(pt)-torsion submodule; F = Q(q^{1/2}, t_e)_{e in E}; M^{nor} inverts (1 - q^{k/2}) for k in Z \\ {0}"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_1_Spec",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_1",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main_results",
+      "uses": [
+        "thm:7_1",
+        "thm:7_2",
+        "thm:7_8"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "prop:1_2",
+      "kind": "proposition",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Proposition 1.2 (L468-L475)",
+      "paper_statement": "Summary Wall Proposition: For a slope m in R^I lying generically on a single wall w, there is an isomorphism of normalised quasi-triangular Hopf algebras (B_m^{Z, nor}, R_m^+, Delta_m, S_m, epsilon, eta) ~= (U_q^{MO, Z, nor}(g_w), R_w^- q^{-Omega}, Delta_m^{MO}, S_m^{MO}, epsilon, eta) intertwining the action on K_{T_w}(M_Q(w))^{nor}.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting multiple parallel edges and self-loops",
+        "Every integral Hall algebra object denotes the N^I-graded Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module modulo its K_T(pt)-torsion submodule; F = Q(q^{1/2}, t_e)_{e in E}; M^{nor} inverts (1 - q^{k/2}) for k in Z \\ {0}"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Prop_1_2_Spec",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "lean_proof": "Paper.Proofs.Sec1.prop_1_2",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main_results",
+      "uses": [
+        "prop:7_9",
+        "thm:7_11",
+        "prop:7_14"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:1_3",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.3 (L479-L488)",
+      "paper_statement": "Summary Main Theorem 2: For any generic slope m in R^I, there is a Hopf Q(q^{1/2}, t_e)_{e in E}-algebra isomorphism (U_q^{MO}(g_hat_Q), Delta_m^{MO}, S_m^{MO}, epsilon, eta) ~= (A_Q^{ext}, Delta_{(m)}, S_m, epsilon, eta) intertwining the action on K(w), restricting on any generic single wall w to the normalised quasi-triangular Hopf isomorphism.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting multiple parallel edges and self-loops",
+        "Every integral Hall algebra object denotes the N^I-graded Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module modulo its K_T(pt)-torsion submodule; F = Q(q^{1/2}, t_e)_{e in E}; M^{nor} inverts (1 - q^{k/2}) for k in Z \\ {0}"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_3_Spec",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_3",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main_results",
+      "uses": [
+        "thm:7_11",
+        "thm:7_13",
+        "prop:7_14"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "conj:1_4",
+      "kind": "conjecture",
+      "tier": "core",
+      "section": "1",
+      "paper_ref": "Conjecture 1.4 (L547-L549)",
+      "paper_statement": "The extended positive slope subalgebra B_0^{>=} (resp. the braided positive half B_0^+ inside B_0^{>=}) is a Hopf algebra (resp. braided algebra) deformation of the universal enveloping algebra of the extended (resp. positive half) BPS Lie algebra U(n_Q^{BPS}).",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting multiple parallel edges and self-loops",
+        "Every integral Hall algebra object denotes the N^I-graded Z[q^{+/-1/2}, t_e^{+/-1}]_{e in E}-module modulo its K_T(pt)-torsion submodule; F = Q(q^{1/2}, t_e)_{e in E}; M^{nor} inverts (1 - q^{k/2}) for k in Z \\ {0}"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Conj_1_4_Spec",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "uses": [
+        "defn:4_3"
+      ],
+      "status": "frozen"
+    }
+  ]
+}
